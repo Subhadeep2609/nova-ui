@@ -1,0 +1,53 @@
+/* imports MUST be first */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Syne:wght@600;700&display=swap");
+@import "tailwindcss";
+
+/* base styles */
+@layer base {
+  body {
+    @apply bg-[#0B0F14] text-white overflow-x-hidden;
+    font-family: Inter, sans-serif;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: Syne, sans-serif;
+  }
+}
+
+/* COMPONENT CLASSES (this is where gradients come from) */
+@layer components {
+  .btn-primary {
+    @apply px-8 py-4 rounded-full font-medium text-black
+           bg-gradient-to-r from-emerald-400 via-green-400 to-emerald-500
+           hover:from-emerald-500 hover:via-green-500 hover:to-emerald-600
+           transition-all duration-300
+           hover:scale-105 hover:shadow-xl hover:shadow-emerald-500/40;
+  }
+
+  .btn-outline {
+    @apply px-8 py-4 rounded-full border border-white/20 text-white
+           hover:bg-white/10 transition duration-300;
+  }
+
+  .glass-card {
+    @apply bg-white/10 backdrop-blur-xl border border-white/10
+           rounded-2xl transition-all duration-300
+           hover:border-emerald-400/40 hover:-translate-y-2;
+  }
+}
+
+/* animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 1s ease forwards;
+}
